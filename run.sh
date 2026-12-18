@@ -7,4 +7,8 @@ else
   command[0]="run"
 fi
 
-export "$(grep -v '^#' .env)" && ./gradlew "${command[@]}"
+for i in $(grep -v '^#' .env) ; do
+    export "${i?}"
+done
+
+./gradlew "${command[@]}"
