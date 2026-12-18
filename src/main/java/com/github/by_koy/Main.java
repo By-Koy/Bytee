@@ -1,9 +1,9 @@
 package com.github.by_koy;
 
 import com.slack.api.bolt.App;
+import com.slack.api.bolt.response.Response;
 import com.slack.api.bolt.socket_mode.SocketModeApp;
-import com.slack.api.model.event.MemberJoinedChannelEvent;
-import com.slack.api.model.event.MemberLeftChannelEvent;
+import com.slack.api.model.event.*;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -32,6 +32,7 @@ public class Main {
             if (!message.isOk()) {
                 ctx.logger.error("ChannelJoin: chat.postMessage failed: {}", message.getError());
             }
+
             return ctx.ack();
         });
 
@@ -43,6 +44,38 @@ public class Main {
             if (!message.isOk()) {
                 ctx.logger.error("ChannelLeave: chat.postMessage failed: {}", message.getError());
             }
+
+            return ctx.ack();
+        });
+
+        app.event(MessageEvent.class, (payload, ctx) -> {
+            var event = payload.getEvent();
+            var message = event.getText().toLowerCase();
+
+            if (event.getUser().equals(event.getBotId())) {
+                return ctx.ack();
+            }
+
+            String text;
+            if (message.contains("*fish noises*")) {
+                text = "Blub blub blub!";
+            } else if (message.contains("blub")) {
+                text = "Blub blub blub!";
+            } else if (message.contains("shark")) {
+                text = "Hey!! did you talk about me?? :33";
+            } else if (message.contains("love bytee")) {
+                text = "Awwww I love you too!! :cat-heart:";
+            } else if (message.contains("hate bytee")) {
+                text = "<@U0ALZQ9FP9P>!! <@" + event.getUser() + "> said they hate me!!! :cryign:";
+            } else {
+                return ctx.ack();
+            }
+
+            var response = ctx.client().chatPostMessage(r -> r
+                    .channel(event.getChannel())
+                    .text(text)
+            );
+
             return ctx.ack();
         });
 
