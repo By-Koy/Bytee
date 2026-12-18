@@ -1,17 +1,12 @@
 package com.github.by_koy;
 
 import com.slack.api.bolt.App;
-import com.slack.api.bolt.response.Response;
 import com.slack.api.bolt.socket_mode.SocketModeApp;
 import com.slack.api.model.event.*;
 
 public class Main {
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         App app = new App();
-
-        app.command("/ping", (req, ctx) -> {
-            return ctx.ack("Pong!");
-        });
 
         app.command("/bite", (req, ctx) -> {
             var message = ctx.client().chatPostMessage(r -> r
@@ -52,10 +47,6 @@ public class Main {
             var event = payload.getEvent();
             var message = event.getText().toLowerCase();
 
-            if (event.getUser().equals(event.getBotId())) {
-                return ctx.ack();
-            }
-
             String text;
             if (message.contains("*fish noises*")) {
                 text = "Blub blub blub!";
@@ -75,6 +66,43 @@ public class Main {
                     .channel(event.getChannel())
                     .text(text)
             );
+            if (!response.isOk()) {
+                ctx.logger.error("keyword ({}): chat.postMessage failed: {}", text, response.getError());
+            }
+
+            return ctx.ack();
+        });
+
+        app.event(ReactionAddedEvent.class, (payload, ctx) -> {
+            var event = payload.getEvent();
+            var reaction = event.getReaction();
+
+            if (event.getItemUser().equals(ctx.getBotId())) {
+                if (reaction.equals(":cat-heart:") || reaction.equals(":neocat_hug_haj_sad:")) {
+                    var response = ctx.client().chatPostMessage(r -> r
+                            .channel(event.getItem().getChannel())
+                            .text(":neocat_hug_haj_sad: <@" + ctx.getBotId() + "> :cat-heart: <@" + event.getUser() + ">")
+                    );
+            if (event.getUser().equals(ctx.getBotId())) {
+                return ctx.ack();
+            }
+                    if (!response.isOk()) {
+                        ctx.logger.error("Reaction (heart): chat.postMessage failed: {}", response.getError());
+                    }
+                }
+            } else {
+                if (reaction.contains("fish") || reaction.contains("shark")) {
+                    var react = ctx.client().reactionsAdd(r -> r
+                            .channel(ctx.getChannelId())
+                            .name(reaction)
+                            .timestamp(event.getItem().getTs())
+                    );
+
+                    if (!react.isOk()) {
+                        ctx.logger.error("Reaction (fish): chat.reactionsAdd failed: {}", react.getError());
+                    }
+                }
+            }
 
             return ctx.ack();
         });
