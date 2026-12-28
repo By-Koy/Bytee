@@ -86,7 +86,7 @@ public class Main {
                 text = "";
                 ctx.ack("Please add a person to be proud of!");
             } else if (id.equals("<@U0CPT47GYFR|bytee>")) {
-                text = "<@" + ctx.getRequestUserId() + "> I promise you did nothing wrong!!";
+                text = "<@" + ctx.getRequestUserId() + "> Thank you!!";
             } else if (id.contains(ctx.getRequestUserId())) {
                 text = "It's great that you're proud of yourself!";
             } else {
