@@ -77,6 +77,37 @@ public class Main {
             return ctx.ack();
         });
 
+        app.command("/pride", (req, ctx) -> {
+            String text;
+            String id = req.getPayload().getText().split(" ")[0];
+            ChatPostMessageResponse message;
+
+            if (id.isEmpty()) {
+                text = "";
+                ctx.ack("Please add a person to be proud of!");
+            } else if (id.equals("<@U0CPT47GYFR|bytee>")) {
+                text = "<@" + ctx.getRequestUserId() + "> I promise you did nothing wrong!!";
+            } else if (id.contains(ctx.getRequestUserId())) {
+                text = "It's great that you're proud of yourself!";
+            } else {
+                if (!id.contains("@")) {
+                    text = "I'm proud of " + req.getPayload().getText() + " :btw_chomp:";
+                } else {
+                    text = "Hey " + id + "! <@" + ctx.getRequestUserId() + "> sent me to be proud of you! Don't know what for :33";
+                }
+            }
+
+            message = ctx.client().chatPostMessage(r -> r
+                    .channel(req.getContext().getChannelId())
+                    .text(text));
+
+            if (!message.isOk()) {
+                ctx.logger.error("Pride: chat.postMessage failed: {}", message.getError());
+            }
+
+            return ctx.ack();
+        });
+
         app.event(MemberJoinedChannelEvent.class , (payload, ctx) -> {
             var event = payload.getEvent();
             var message = ctx.client().chatPostMessage(r -> r
