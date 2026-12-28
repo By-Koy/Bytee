@@ -42,6 +42,35 @@ public class Main {
             return ctx.ack();
         });
 
+        app.command("/regret", (req, ctx) -> {
+            String text;
+            String id = req.getPayload().getText().split(" ")[0];
+            ChatPostMessageResponse message;
+
+            if (id.isEmpty()) {
+                text = "";
+                ctx.ack("Please add a person to say sorry to!");
+            } else if (id.equals("<@U0CPT47GYFR|bytee>")) {
+                text = "<@" + ctx.getRequestUserId() + "I promise you did nothing wrong!!";
+            } else {
+                if (!id.contains("@")) {
+                    text = "I regret doing " + req.getPayload().getText() + " :sadge:";
+                } else {
+                    text = "Hey " + id + "! " + ctx.getRequestUserId() + " sent me to apologize! Don't know what for :33";
+                }
+            }
+
+            message = ctx.client().chatPostMessage(r -> r
+                    .channel(req.getContext().getChannelId())
+                    .text(text));
+
+            if (!message.isOk()) {
+                ctx.logger.error("Regret: chat.postMessage failed: {}", message.getError());
+            }
+
+            return ctx.ack();
+        });
+
         app.event(MemberJoinedChannelEvent.class , (payload, ctx) -> {
             var event = payload.getEvent();
             var message = ctx.client().chatPostMessage(r -> r
