@@ -22,7 +22,7 @@ public class Main {
             } else if (id.equals("<@U0CPT47GYFR|bytee>")) {
                 message = ctx.client().chatPostMessage(r -> r
                         .channel(req.getContext().getChannelId())
-                        .text("<@S0CTZHPUC6M> <@" + ctx.getRequestUserId() + "> bit me!!  What the hell??"));
+                        .text("<!subteam^S0CTZHPUC6M> <@" + ctx.getRequestUserId() + "> bit me!!  What the hell??"));
             } else {
                 message = ctx.client().chatPostMessage(r -> r
                         .channel(req.getContext().getChannelId())
@@ -57,12 +57,14 @@ public class Main {
                 text = "Blub blub blub!";
             } else if (message.contains("hate bytee")) {
                 text = "<@U0ALZQ9FP9P>!! <@" + event.getUser() + "> said they hate me!!! :cryign:";
-            } else if (message.contains("love bytee")) {
+            } else if (message.contains("bytee") & message.contains("love")) {
                 text = "Awwww I love you too!! :cat-heart:";
             } else if (message.contains("shark") | message.contains("bytee")) {
                 text = "Hey!! did you talk about me?? :33";
             } else if (message.contains("sowwy")) {
                 text = "It's okay!!";
+            } else if (message.contains(":3")) {
+                text = "Meoww!!";
             } else {
                 return ctx.ack();
             }
