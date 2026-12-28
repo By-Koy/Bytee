@@ -23,6 +23,10 @@ public class Main {
                 message = ctx.client().chatPostMessage(r -> r
                         .channel(req.getContext().getChannelId())
                         .text("<!subteam^S0CTZHPUC6M> <@" + ctx.getRequestUserId() + "> bit me!!  What the hell??"));
+            } else if (id.contains(ctx.getRequestUserId())) {
+                 message = ctx.client().chatPostMessage(r -> r
+                         .channel(req.getContext().getChannelId())
+                         .text("Hey! <@" + ctx.getRequestUserId() + ">! Don't bite yourself!! that hurts you! (:neocat_hug_haj_sad:)"));
             } else {
                     if (!id.contains("@")) {
                         message = ctx.client().chatPostMessage(r -> r
