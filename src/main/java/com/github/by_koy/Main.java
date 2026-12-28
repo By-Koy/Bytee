@@ -51,12 +51,12 @@ public class Main {
                 text = "";
                 ctx.ack("Please add a person to say sorry to!");
             } else if (id.equals("<@U0CPT47GYFR|bytee>")) {
-                text = "<@" + ctx.getRequestUserId() + "I promise you did nothing wrong!!";
+                text = "<@" + ctx.getRequestUserId() + "> I promise you did nothing wrong!!";
             } else {
                 if (!id.contains("@")) {
                     text = "I regret doing " + req.getPayload().getText() + " :sadge:";
                 } else {
-                    text = "Hey " + id + "! " + ctx.getRequestUserId() + " sent me to apologize! Don't know what for :33";
+                    text = "Hey " + id + "! <@" + ctx.getRequestUserId() + "> sent me to apologize! Don't know what for :33";
                 }
             }
 
