@@ -65,6 +65,8 @@ public class Main {
                 text = "It's okay!!";
             } else if (message.contains(":3")) {
                 text = "Meoww!!";
+            } else if (message.contains("shark") | message.contains("bytee") & message.contains("bytee")) {
+                text = "Do you need anything?";
             } else {
                 return ctx.ack();
             }
