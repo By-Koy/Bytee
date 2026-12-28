@@ -60,7 +60,7 @@ public class Main {
                 text = "... what";
             } else {
                 if (!id.contains("@")) {
-                    text = "I regret doing " + req.getPayload().getText() + " :sadge:";
+                    text = "I regret " + req.getPayload().getText() + " :sadge:";
                 } else {
                     text = "Hey " + id + "! <@" + ctx.getRequestUserId() + "> sent me to apologize! Don't know what for :33";
                 }
