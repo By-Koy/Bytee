@@ -52,8 +52,7 @@ public class Main {
             ChatPostMessageResponse message;
 
             if (id.isEmpty()) {
-                text = "";
-                ctx.ack("Please add a person to say sorry to!");
+                text = "<@" + ctx.getRequestUserId() + "> regrets being born! ... wait";
             } else if (id.equals("<@U0CPT47GYFR|bytee>")) {
                 text = "<@" + ctx.getRequestUserId() + "> I promise you did nothing wrong!!";
             } else if (id.contains(ctx.getRequestUserId())) {
@@ -83,8 +82,7 @@ public class Main {
             ChatPostMessageResponse message;
 
             if (id.isEmpty()) {
-                text = "";
-                ctx.ack("Please add a person to be proud of!");
+                text = "<@" + ctx.getRequestUserId() + "> is gay!";
             } else if (id.equals("<@U0CPT47GYFR|bytee>")) {
                 text = "<@" + ctx.getRequestUserId() + "> Thank you!!";
             } else if (id.contains(ctx.getRequestUserId())) {
