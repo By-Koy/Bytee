@@ -24,6 +24,7 @@ public class Main {
                         .channel(req.getContext().getChannelId())
                         .text("<!subteam^S0CTZHPUC6M> <@" + ctx.getRequestUserId() + "> bit me!!  What the hell??"));
             } else {
+                    if (!id.contains("@")) id = req.getPayload().getText();
                 message = ctx.client().chatPostMessage(r -> r
                         .channel(req.getContext().getChannelId())
                         .text("Nom! I bit " + id + "! :33"));
