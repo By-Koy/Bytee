@@ -22,7 +22,7 @@ public class Main {
             } else if (id.equals("<@U0CPT47GYFR|bytee>")) {
                 message = ctx.client().chatPostMessage(r -> r
                         .channel(req.getContext().getChannelId())
-                        .text("<@S0CTZHPUC6M> " + ctx.getRequestUserId() + "bit me!!  What the hell??"));
+                        .text("<@S0CTZHPUC6M> <@" + ctx.getRequestUserId() + "> bit me!!  What the hell??"));
             } else {
                 message = ctx.client().chatPostMessage(r -> r
                         .channel(req.getContext().getChannelId())
