@@ -23,7 +23,7 @@ public class Main {
             var event = payload.getEvent();
             var message = ctx.client().chatPostMessage(r -> r
                     .channel(event.getChannel())
-                    .text("Hi <@" + event.getUser() + ">\nWelcome to the aquarium!"));
+                    .text("Hi <@" + event.getUser() + ">\nWelcome to the aquarium!\nPlease bear with us as we ready your fish-self!"));
             if (!message.isOk()) {
                 ctx.logger.error("ChannelJoin: chat.postMessage failed: {}", message.getError());
             }
