@@ -2,10 +2,10 @@ package com.github.by_koy;
 
 import com.slack.api.bolt.App;
 import com.slack.api.bolt.socket_mode.SocketModeApp;
-import com.slack.api.methods.MethodsClient;
-import com.slack.api.methods.request.users.UsersIdentityRequest;
 import com.slack.api.model.event.*;
 import com.slack.api.methods.response.chat.ChatPostMessageResponse;
+
+import static java.lang.IO.print;
 
 public class Main {
     static void main(String[] args) throws Exception {
@@ -15,10 +15,18 @@ public class Main {
             String id = req.getPayload().getText().split(" ")[0];
             ChatPostMessageResponse message;
 
-            if (true) {
+            if (id.isEmpty()) {
                 message = ctx.client().chatPostMessage(r -> r
                         .channel(req.getContext().getChannelId())
-                        .text("<@U0ALZQ9FP9P> Help!!! " + id + " bit me!!!"));
+                        .text("Nom! I bit <@" + ctx.getRequestUserId() + ">! :33"));
+            } else if (id.equals("<@U0CPT47GYFR|bytee>")) {
+                message = ctx.client().chatPostMessage(r -> r
+                        .channel(req.getContext().getChannelId())
+                        .text("<@S0CTZHPUC6M>" + id + "bit me!!  What the hell??"));
+            } else {
+                message = ctx.client().chatPostMessage(r -> r
+                        .channel(req.getContext().getChannelId())
+                        .text("Nom! I bit " + id + "! :33"));
             }
 
             if (!message.isOk()) {
@@ -47,12 +55,14 @@ public class Main {
             String text;
             if (message.contains("*fish noises*") | message.contains("blub")) {
                 text = "Blub blub blub!";
-            } else if (message.contains("shark") | message.contains("bytee")) {
-                text = "Hey!! did you talk about me?? :33";
-            } else if (message.contains("love bytee")) {
-                text = "Awwww I love you too!! :cat-heart:";
             } else if (message.contains("hate bytee")) {
                 text = "<@U0ALZQ9FP9P>!! <@" + event.getUser() + "> said they hate me!!! :cryign:";
+            } else if (message.contains("love bytee")) {
+                text = "Awwww I love you too!! :cat-heart:";
+            } else if (message.contains("shark") | message.contains("bytee")) {
+                text = "Hey!! did you talk about me?? :33";
+            } else if (message.contains("sowwy")) {
+                text = "It's okay!!";
             } else {
                 return ctx.ack();
             }
@@ -71,22 +81,21 @@ public class Main {
         app.event(ReactionAddedEvent.class, (payload, ctx) -> {
             var event = payload.getEvent();
             var reaction = event.getReaction();
+            print(ctx.getBotId() + event.getItemUser());
 
-            if (event.getItemUser().equals(ctx.getBotId())) {
-                if (reaction.equals(":cat-heart:") || reaction.equals(":neocat_hug_haj_sad:")) {
+            if (ctx.getBotId().contains(event.getItemUser())) {
+                if (reaction.contains("heart") | reaction.contains("hug")) {
                     var response = ctx.client().chatPostMessage(r -> r
                             .channel(event.getItem().getChannel())
                             .text(":neocat_hug_haj_sad: <@" + ctx.getBotId() + "> :cat-heart: <@" + event.getUser() + ">")
                     );
-            if (event.getUser().equals(ctx.getBotId())) {
-                return ctx.ack();
-            }
+
                     if (!response.isOk()) {
                         ctx.logger.error("Reaction (heart): chat.postMessage failed: {}", response.getError());
                     }
                 }
             } else {
-                if (reaction.contains("fish") || reaction.contains("shark")) {
+                if (reaction.contains("fish") | reaction.contains("shark")) {
                     var react = ctx.client().reactionsAdd(r -> r
                             .channel(ctx.getChannelId())
                             .name(reaction)
